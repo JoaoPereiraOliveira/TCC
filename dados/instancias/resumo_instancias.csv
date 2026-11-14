@@ -1,0 +1,16 @@
+dia,categoria_chegada,arquivo,num_pedidos_novos,peso_novo_kg,capacidade_frota_kg
+1,real,dia_01_pedidos.csv,22,115500,214000.0
+2,real,dia_02_pedidos.csv,19,89550,214000.0
+3,leve,dia_03_pedidos.csv,8,26875,214000.0
+4,sobrecarga,dia_04_pedidos.csv,24,251125,214000.0
+5,sobrecarga,dia_05_pedidos.csv,23,250250,214000.0
+6,normal,dia_06_pedidos.csv,8,52500,214000.0
+7,leve,dia_07_pedidos.csv,6,19675,214000.0
+8,normal,dia_08_pedidos.csv,9,41125,214000.0
+9,sobrecarga,dia_09_pedidos.csv,28,236250,214000.0
+10,sobrecarga,dia_10_pedidos.csv,26,265125,214000.0
+11,sobrecarga,dia_11_pedidos.csv,24,256375,214000.0
+12,normal,dia_12_pedidos.csv,13,75250,214000.0
+13,leve,dia_13_pedidos.csv,6,19200,214000.0
+14,normal,dia_14_pedidos.csv,14,66500,214000.0
+15,leve,dia_15_pedidos.csv,8,19350,214000.0

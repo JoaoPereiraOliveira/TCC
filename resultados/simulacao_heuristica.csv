@@ -1,0 +1,16 @@
+dia,categoria_chegada,pendentes,atendidos,tamanho_backlog_final,idade_maxima_backlog_final,objetivo
+1,real,22,22,0,0,908.0
+2,real,19,19,0,0,670.0
+3,leve,8,8,0,0,410.0
+4,sobrecarga,24,14,10,1,101106.0
+5,sobrecarga,33,18,15,1,151437.0
+6,normal,23,23,0,0,1380.0
+7,leve,6,6,0,0,226.0
+8,normal,9,9,0,0,472.0
+9,sobrecarga,28,19,9,1,91247.0
+10,sobrecarga,35,18,17,1,171104.0
+11,sobrecarga,41,19,22,1,221282.0
+12,normal,35,21,14,2,181405.0
+13,leve,20,20,0,0,879.0
+14,normal,14,14,0,0,760.0
+15,leve,8,8,0,0,204.0
