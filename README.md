@@ -2,13 +2,7 @@
 
 Código e dados do Trabalho de Conclusão de Curso *"Aplicação de modelagem e otimização ao problema de distribuição de cargas de cimento em caminhões utilizando programação linear inteira e geração de colunas"* (FGV EMAp, 2026).
 
-O problema diário é tratado como uma variante capacitada do *Team Orienteering Problem*: cada pedido tem uma prioridade que cresce com o tempo de espera, e o modelo escolhe quais pedidos atender e em quais rotas, minimizando
-
-```
-soma das prioridades dos pedidos não atendidos + tempo total de viagem (min)
-```
-
-respeitando a capacidade de cada caminhão e a duração de cada turno (manhã: 240 min; tarde: 300 min). O modelo é resolvido por *branch-cut-and-price* com o BaPCod/VRPSolver, por meio do [VRPSolverEasy](https://github.com/inria-UFF/VRPSolverEasy). Uma simulação de 15 dias encadeia os dias: os pedidos não atendidos passam para o dia seguinte com prioridade maior.
+O problema diário é tratado como uma variante capacitada do *Team Orienteering Problem*: cada pedido tem uma prioridade que cresce com o tempo de espera, e o modelo escolhe quais pedidos atender e em quais rotas, minimizando soma das prioridades dos pedidos não atendidos + tempo total de viagem (min) respeitando a capacidade de cada caminhão e a duração de cada turno (manhã: 240 min; tarde: 300 min). O modelo é resolvido por *branch-cut-and-price* com o BaPCod/VRPSolver, por meio do [VRPSolverEasy](https://github.com/inria-UFF/VRPSolverEasy). Uma simulação de 15 dias encadeia os dias: os pedidos não atendidos passam para o dia seguinte com prioridade maior.
 
 ## Estrutura
 
