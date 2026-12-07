@@ -1,34 +1,34 @@
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
-\caption{Comparação entre o \textit{branch-cut-and-price} (BCP) e a heurística gulosa}
+\caption{Comparação entre o \textit{branch-cut-and-price} (BCP) e a heurística gulosa nas mesmas instâncias diárias}
 \label{tab:heuristica}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}rrrrrrrrrrr@{}}
 \toprule
- & & \multicolumn{5}{c}{\textbf{Mesmas instâncias}} & \multicolumn{4}{c}{\textbf{Simulação completa}} \\
-\cmidrule(lr){3-7}\cmidrule(lr){8-11}
-\textbf{Dia} & \textbf{Pend.} & \textbf{Atend.\ BCP} & \textbf{Atend.\ gul.} & \textbf{$z$ BCP} & \textbf{$z$ gul.} & \textbf{Desvio (\%)} & \textbf{Adiados BCP} & \textbf{Adiados gul.} & \textbf{Idade BCP} & \textbf{Idade gul.} \\
+ & & \multicolumn{2}{c}{\textbf{Atendidos}} & \multicolumn{2}{c}{\textbf{Penalização}} & \multicolumn{2}{c}{\textbf{Viagem (min)}} & \multicolumn{2}{c}{\textbf{Escore $z$}} & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+\textbf{Dia} & \textbf{Pend.} & \textbf{BCP} & \textbf{Gul.} & \textbf{BCP} & \textbf{Gul.} & \textbf{BCP} & \textbf{Gul.} & \textbf{BCP} & \textbf{Gul.} & \textbf{\shortstack{Desvio\\de $z$ (\%)}} \\
 \midrule
-1 & 22 & 22 & 22 & 645 & 908 & 40{,}8 & 0 & 0 & 0 & 0 \\
-2 & 19 & 19 & 19 & 515 & 670 & 30{,}1 & 0 & 0 & 0 & 0 \\
-3 & 8 & 8 & 8 & 228 & 410 & 79{,}8 & 0 & 0 & 0 & 0 \\
-4 & 24 & 21 & 14 & 31\,194 & 101\,106 & 224{,}1 & 3 & 10 & 1 & 1 \\
-5 & 26 & 19 & 14 & 71\,142$^{a}$ & 121\,234 & 70{,}4 & 7 & 15 & 1 & 1 \\
-6 & 15 & 14 & 14 & 18\,984 & 19\,015 & 0{,}2 & 1 & 0 & 2 & 0 \\
-7 & 7 & 7 & 7 & 328 & 387 & 18{,}0 & 0 & 0 & 0 & 0 \\
-8 & 9 & 9 & 9 & 265 & 472 & 78{,}1 & 0 & 0 & 0 & 0 \\
-9 & 28 & 23 & 19 & 50\,976 & 91\,247 & 79{,}0 & 5 & 9 & 1 & 1 \\
-10 & 31 & 23 & 14 & 81\,205 & 171\,234 & 110{,}9 & 8 & 17 & 1 & 1 \\
-11 & 32 & 21 & 14 & 151\,088 & 181\,160 & 19{,}9 & 11 & 22 & 2 & 1 \\
-12 & 24 & 21 & 21 & 55\,247 & 55\,295 & 0{,}1 & 3 & 14 & 2 & 2 \\
-13 & 9 & 9 & 9 & 470 & 542 & 15{,}3 & 0 & 0 & 0 & 0 \\
-14 & 14 & 14 & 14 & 436 & 760 & 74{,}3 & 0 & 0 & 0 & 0 \\
-15 & 8 & 8 & 8 & 179 & 204 & 14{,}0 & 0 & 0 & 0 & 0 \\
+1 & 22 & 22 & 22 & 0 & 0 & 645 & 908 & 645 & 908 & 40{,}8 \\
+2 & 19 & 19 & 19 & 0 & 0 & 515 & 670 & 515 & 670 & 30{,}1 \\
+3 & 8 & 8 & 8 & 0 & 0 & 228 & 410 & 228 & 410 & 79{,}8 \\
+4 & 24 & 21 & 14 & 30\,000 & 100\,000 & 1\,194 & 1\,106 & 31\,194 & 101\,106 & 224{,}1 \\
+5 & 26 & 19 & 14 & 70\,000 & 120\,000 & 1\,142 & 1\,234 & 71\,142$^{a}$ & 121\,234 & 70{,}4 \\
+6 & 15 & 14 & 14 & 18\,000 & 18\,000 & 984 & 1\,015 & 18\,984 & 19\,015 & 0{,}2 \\
+7 & 7 & 7 & 7 & 0 & 0 & 328 & 387 & 328 & 387 & 18{,}0 \\
+8 & 9 & 9 & 9 & 0 & 0 & 265 & 472 & 265 & 472 & 78{,}1 \\
+9 & 28 & 23 & 19 & 50\,000 & 90\,000 & 976 & 1\,247 & 50\,976 & 91\,247 & 79{,}0 \\
+10 & 31 & 23 & 14 & 80\,000 & 170\,000 & 1\,205 & 1\,234 & 81\,205 & 171\,234 & 110{,}9 \\
+11 & 32 & 21 & 14 & 150\,000 & 180\,000 & 1\,088 & 1\,160 & 151\,088 & 181\,160 & 19{,}9 \\
+12 & 24 & 21 & 21 & 54\,000 & 54\,000 & 1\,247 & 1\,295 & 55\,247 & 55\,295 & 0{,}1 \\
+13 & 9 & 9 & 9 & 0 & 0 & 470 & 542 & 470 & 542 & 15{,}3 \\
+14 & 14 & 14 & 14 & 0 & 0 & 436 & 760 & 436 & 760 & 74{,}3 \\
+15 & 8 & 8 & 8 & 0 & 0 & 179 & 204 & 179 & 204 & 14{,}0 \\
 \bottomrule
 \end{tabular}%
 }
 \par\vspace{4pt}
 \begin{minipage}{\textwidth}\footnotesize
-$^{a}$ Dia 5: o BaPCod atingiu o limite de 30 minutos sem comprovar a otimalidade; o valor de $z$ BCP é a melhor solução viável encontrada (incumbente), e não um ótimo comprovado (Seção~\ref{sec:eficiencia_computacional}). \\ Idade: idade máxima dos pedidos adiados ao final do dia, igual a zero quando não há pedidos adiados.
+$^{a}$ Dia 5: o BaPCod atingiu o limite de 30 minutos sem comprovar a otimalidade; o valor de $z$ BCP é a melhor solução viável encontrada (incumbente), e não um ótimo comprovado (Seção~\ref{sec:eficiencia_computacional}). \\ Penalização: soma das prioridades dos pedidos não atendidos. Viagem: tempo total de viagem das rotas. Escore: $z = $ penalização $+\ \alpha \cdot$ viagem, com $\alpha = 1$ (equação~\eqref{eq:obj_compacta}). Desvio de $z$: $(z_{\text{gul.}} - z_{\text{BCP}})/z_{\text{BCP}}$.
 \end{minipage}
 \end{table}
