@@ -82,15 +82,50 @@ def grafico_backlog(df: pd.DataFrame) -> None:
     salvar(fig, "grafico_backlog.png")
 
 
+STATUS_SOLUCIONADOR = {
+    "The solution found is optimal.": "Ótimo",
+    "The solution is feasible and better than the cut-off value.": "Viável (limite de tempo)",
+}
+
+
+def tabela_limites(df: pd.DataFrame) -> str:
+    """Limites primal e dual, lacuna, nos, tempo e status informados pelo solucionador."""
+    abas = pd.read_excel(RESULTADOS / "Resultados_TCC.xlsx", sheet_name=None, header=None)
+    indicador = lambda aba, nome: aba.loc[aba[0] == nome, 1].iloc[0]
+    milhar = lambda v: f"{v:,.0f}".replace(",", r"\,")
+    linhas = [r"\begin{table}[htbp]", r"\centering",
+              r"\caption{Limites primal e dual informados pelo solucionador em cada dia}",
+              r"\label{tab:limites}", r"\begin{tabular}{@{}rrrrrrrl@{}}", r"\toprule",
+              r"\textbf{Dia} & \textbf{\shortstack{Primal\\$\bar z$}} & \textbf{\shortstack{Dual\\na raiz}} & "
+              r"\textbf{\shortstack{Dual\\final $\underline{z}$}} & \textbf{\shortstack{Lacuna\\(\%)}} & \textbf{Nós} & "
+              r"\textbf{\shortstack{Tempo\\(s)}} & \textbf{\shortstack[l]{Status\\informado}} \\", r"\midrule"]
+    for _, r in df.iterrows():
+        aba = abas[f"Dia {int(r['dia'])}"]
+        raiz = float(indicador(aba, "Limite inferior (dual bound) na raiz"))
+        mensagem = str(indicador(aba, "Mensagem do solver")).split(" [")[0].strip()
+        linhas.append(
+            f"{int(r['dia'])} & {milhar(r['valor_objetivo'])} & {milhar(raiz)} & "
+            f"{milhar(r['lower_bound_final'])} & {r['gap_otimalidade_pct']:.2f} & "
+            f"{milhar(r['num_nos_bb'])} & {r['tempo_solver_s']:.1f} & {STATUS_SOLUCIONADOR[mensagem]} \\\\"
+            .replace(".", "{,}"))
+    linhas += [r"\bottomrule", r"\end{tabular}", r"\par\vspace{4pt}", r"\begin{minipage}{\textwidth}\footnotesize",
+               r"Valores na convenção de minimização da equação~\eqref{eq:obj_mestre}, arredondados para inteiros "
+               r"(o escore de toda solução é inteiro). Lacuna: $(\bar z - \underline{z})/\bar z$, calculada com os valores "
+               r"não arredondados. Status: mensagem final do solucionador (``The solution found is optimal'' ou "
+               r"``The solution is feasible and better than the cut-off value'').",
+               r"\end{minipage}", r"\end{table}"]
+    return "\n".join(linhas)
+
+
 def tabela_resumo(df: pd.DataFrame) -> str:
     virgula = lambda v, casas: f"{v:.{casas}f}".replace(".", "{,}")
-    linhas = [r"\begin{table}[H]", r"\centering",
+    linhas = [r"\begin{table}[htbp]", r"\centering",
               r"\caption{Resumo da simulação de múltiplos dias, dia a dia}",
               r"\label{tab:resumo_resultados}", r"\resizebox{\textwidth}{!}{%",
               r"\begin{tabular}{@{}rlrrrrrrrrl@{}}", r"\toprule",
-              r"\textbf{Dia} & \textbf{Chegada} & \textbf{Novos} & \textbf{Adiados (entrada)} & "
-              r"\textbf{Pendentes} & \textbf{Atendidos} & \textbf{\%} & \textbf{Adiados (saída)} & "
-              r"\textbf{Lacuna (\%)} & \textbf{Tempo (s)} & \textbf{Status} \\", r"\midrule"]
+              r"\textbf{Dia} & \textbf{Chegada} & \textbf{Novos} & \textbf{\shortstack{Adiados\\(entrada)}} & "
+              r"\textbf{Pendentes} & \textbf{Atendidos} & \textbf{\%} & \textbf{\shortstack{Adiados\\(saída)}} & "
+              r"\textbf{\shortstack{Lacuna\\(\%)}} & \textbf{\shortstack{Tempo\\(s)}} & \textbf{Status} \\", r"\midrule"]
     for _, r in df.iterrows():
         gap = r["gap_otimalidade_pct"]
         status = "Ótimo" if gap < 0.01 else "Limite de tempo"
@@ -113,6 +148,7 @@ def main() -> None:
     grafico_tempo_gap(df)
     grafico_backlog(df)
     (TABELAS / "tabela_resumo.tex").write_text(tabela_resumo(df), encoding="utf-8")
+    (TABELAS / "tabela_limites.tex").write_text(tabela_limites(df), encoding="utf-8")
 
 
 if __name__ == "__main__":
