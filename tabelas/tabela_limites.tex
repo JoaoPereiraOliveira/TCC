@@ -1,0 +1,30 @@
+\begin{table}[htbp]
+\centering
+\caption{Limites primal e dual informados pelo solucionador em cada dia}
+\label{tab:limites}
+\begin{tabular}{@{}rrrrrrrl@{}}
+\toprule
+\textbf{Dia} & \textbf{\shortstack{Primal\\$\bar z$}} & \textbf{\shortstack{Dual\\na raiz}} & \textbf{\shortstack{Dual\\final $\underline{z}$}} & \textbf{\shortstack{Lacuna\\(\%)}} & \textbf{Nós} & \textbf{\shortstack{Tempo\\(s)}} & \textbf{\shortstack[l]{Status\\informado}} \\
+\midrule
+1 & 645 & 615 & 645 & 0{,}00 & 17 & 792{,}2 & Ótimo \\
+2 & 515 & 503 & 515 & 0{,}00 & 3 & 29{,}7 & Ótimo \\
+3 & 228 & 228 & 228 & 0{,}00 & 1 & 1{,}4 & Ótimo \\
+4 & 31\,194 & 31\,194 & 31\,194 & 0{,}00 & 1 & 1{,}9 & Ótimo \\
+5 & 71\,142 & 63\,731 & 63\,766 & 10{,}37 & 5\,379 & 1800{,}1 & Viável (limite de tempo) \\
+6 & 18\,984 & 18\,984 & 18\,984 & 0{,}00 & 1 & 2{,}5 & Ótimo \\
+7 & 328 & 328 & 328 & 0{,}00 & 1 & 2{,}7 & Ótimo \\
+8 & 265 & 265 & 265 & 0{,}00 & 1 & 2{,}0 & Ótimo \\
+9 & 50\,976 & 46\,034 & 50\,976 & 0{,}00 & 19 & 16{,}4 & Ótimo \\
+10 & 81\,205 & 80\,215 & 81\,205 & 0{,}00 & 5 & 6{,}5 & Ótimo \\
+11 & 151\,088 & 151\,072 & 151\,088 & 0{,}00 & 7 & 6{,}8 & Ótimo \\
+12 & 55\,247 & 55\,243 & 55\,247 & 0{,}00 & 5 & 8{,}7 & Ótimo \\
+13 & 470 & 470 & 470 & 0{,}00 & 1 & 2{,}5 & Ótimo \\
+14 & 436 & 429 & 436 & 0{,}00 & 7 & 17{,}0 & Ótimo \\
+15 & 179 & 179 & 179 & 0{,}00 & 1 & 4{,}0 & Ótimo \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}
+\begin{minipage}{\textwidth}\footnotesize
+Valores na convenção de minimização da equação~\eqref{eq:obj_mestre}, arredondados para inteiros (o escore de toda solução é inteiro). Lacuna: $(\bar z - \underline{z})/\bar z$, calculada com os valores não arredondados. Status: mensagem final do solucionador (``The solution found is optimal'' ou ``The solution is feasible and better than the cut-off value'').
+\end{minipage}
+\end{table}

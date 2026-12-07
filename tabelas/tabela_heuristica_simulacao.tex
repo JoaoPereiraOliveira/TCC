@@ -1,0 +1,35 @@
+\begin{table}[!ht]
+\centering
+\caption{Simulações independentes de 15 dias conduzidas pelo \textit{branch-cut-and-price} (BCP) e pela heurística gulosa}
+\label{tab:heuristica_simulacao}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Pendentes}} & \multicolumn{2}{c}{\textbf{Atendidos}} & \multicolumn{2}{c}{\textbf{\shortstack{Adiados\\ao final}}} & \multicolumn{2}{c}{\textbf{\shortstack{Idade\\máxima}}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+\textbf{Dia} & \textbf{BCP} & \textbf{Gul.} & \textbf{BCP} & \textbf{Gul.} & \textbf{BCP} & \textbf{Gul.} & \textbf{BCP} & \textbf{Gul.} \\
+\midrule
+1 & 22 & 22 & 22 & 22 & 0 & 0 & 0 & 0 \\
+2 & 19 & 19 & 19 & 19 & 0 & 0 & 0 & 0 \\
+3 & 8 & 8 & 8 & 8 & 0 & 0 & 0 & 0 \\
+4 & 24 & 24 & 21 & 14 & 3 & 10 & 1 & 1 \\
+5 & 26 & 33 & 19 & 18 & 7 & 15 & 1 & 1 \\
+6 & 15 & 23 & 14 & 23 & 1 & 0 & 2 & 0 \\
+7 & 7 & 6 & 7 & 6 & 0 & 0 & 0 & 0 \\
+8 & 9 & 9 & 9 & 9 & 0 & 0 & 0 & 0 \\
+9 & 28 & 28 & 23 & 19 & 5 & 9 & 1 & 1 \\
+10 & 31 & 35 & 23 & 18 & 8 & 17 & 1 & 1 \\
+11 & 32 & 41 & 21 & 19 & 11 & 22 & 2 & 1 \\
+12 & 24 & 35 & 21 & 21 & 3 & 14 & 2 & 2 \\
+13 & 9 & 20 & 9 & 20 & 0 & 0 & 0 & 0 \\
+14 & 14 & 14 & 14 & 14 & 0 & 0 & 0 & 0 \\
+15 & 8 & 8 & 8 & 8 & 0 & 0 & 0 & 0 \\
+\midrule
+Total & -- & -- & 238 & 238 & 38 & 87 & -- & -- \\
+Máximo & -- & -- & -- & -- & 11 & 22 & 2 & 2 \\
+\bottomrule
+\end{tabular}
+\par\vspace{4pt}
+\begin{minipage}{\textwidth}\footnotesize
+Cada método conduz a sua própria simulação, de modo que os conjuntos de pedidos pendentes de um mesmo dia não são, em geral, iguais. Total de adiados: soma, ao longo dos 15 dias, do número de pedidos adiados ao final de cada dia (pedidos-dia). Idade máxima: igual a zero quando não há pedidos adiados (equação~\eqref{eq:idade_maxima}).
+\end{minipage}
+\end{table}
