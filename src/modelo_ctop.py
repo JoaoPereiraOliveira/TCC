@@ -97,10 +97,6 @@ def _rotas_da_solucao(modelo):
 
 def resolver_dia(dia: int, pedidos: pd.DataFrame, frota: pd.DataFrame, dist: pd.DataFrame,
                  tempo_limite_s: float = 1800.0, verbose: bool = False) -> ResultadoDia:
-    """Resolve o dia para os pedidos pendentes informados.
-
-    `pedidos` precisa das colunas cliente, sacos, peso_kg e prioridade.
-    """
     pedidos = pedidos.reset_index(drop=True)
     modelo, turnos = _montar_modelo(pedidos, frota, dist)
     modelo.parameters.time_limit = tempo_limite_s
@@ -129,7 +125,12 @@ def resolver_dia(dia: int, pedidos: pd.DataFrame, frota: pd.DataFrame, dist: pd.
 
     stats = modelo.statistics
     lb = float(stats.best_lb)
-    gap = abs(valor - lb) / abs(valor) * 100.0 if rotas and valor else float("nan")
+    if pd.isna(valor):
+        gap = float("nan")
+    elif valor == 0:
+        gap = 0.0  # o escore e nao negativo, logo um valor primal nulo ja e otimo
+    else:
+        gap = abs(valor - lb) / abs(valor) * 100.0
     mensagem = modelo.message + (" [rotas lidas do JSON do BaPCod]" if recuperada else "")
 
     return ResultadoDia(
