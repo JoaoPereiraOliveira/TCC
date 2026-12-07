@@ -29,16 +29,20 @@ def novo_pedido(rng: np.random.Generator, clientes: list[str], sacos_possiveis: 
     return {"cliente": cliente, "sacos": sacos, "material": material, "peso_kg": sacos * kg_saco}
 
 
-def gerar_dia(rng: np.random.Generator, clientes: list[str], categoria: str) -> pd.DataFrame:
+def gerar_dia(rng: np.random.Generator, clientes: list[str], categoria: str) -> tuple[pd.DataFrame, dict]:
     sacos_possiveis, minimo, maximo, faixa = CATEGORIAS[categoria]
     alvo = float(rng.uniform(*faixa))
     pedidos, peso = [], 0.0
     while peso < alvo and len(pedidos) < maximo:
         pedidos.append(novo_pedido(rng, clientes, sacos_possiveis))
         peso += pedidos[-1]["peso_kg"]
+    motivo = "alvo" if peso >= alvo else "maximo"
+    antes_do_minimo = len(pedidos)
     while len(pedidos) < minimo:
         pedidos.append(novo_pedido(rng, clientes, sacos_possiveis))
-    return pd.DataFrame(pedidos)
+    info = {"peso_alvo_kg": round(alvo, 1), "motivo_parada": motivo,
+            "pedidos_complementares": len(pedidos) - antes_do_minimo}
+    return pd.DataFrame(pedidos), info
 
 
 def gerar_todas() -> pd.DataFrame:
@@ -48,17 +52,23 @@ def gerar_todas() -> pd.DataFrame:
     reais = carregar_pedidos_reais()
     rng = np.random.default_rng(SEMENTE)
 
-    dias = [(d, "real", reais[reais["dia"] == d].drop(columns="dia")) for d in (1, 2)]
+    dias = [(d, "real", reais[reais["dia"] == d].drop(columns="dia"), {}) for d in (1, 2)]
     for dia, categoria in enumerate(SEQUENCIA, start=PRIMEIRO_DIA_SINTETICO):
-        dias.append((dia, categoria, gerar_dia(rng, clientes, categoria)))
+        df, info = gerar_dia(rng, clientes, categoria)
+        # A categoria e definida pelo peso-alvo; se a geracao parar no maximo de
+        # pedidos, o peso realizado pode ficar abaixo da capacidade diaria.
+        if categoria == "sobrecarga" and df["peso_kg"].sum() <= capacidade:
+            raise ValueError(f"dia {dia}: sobrecarga com {df['peso_kg'].sum():.0f} kg, "
+                             f"abaixo da capacidade diaria ({capacidade:.0f} kg)")
+        dias.append((dia, categoria, df, info))
 
     resumo = []
-    for dia, categoria, df in dias:
+    for dia, categoria, df, info in dias:
         arquivo = f"dia_{dia:02d}_pedidos.csv"
         df.to_csv(INSTANCIAS / arquivo, index=False)
         resumo.append({"dia": dia, "categoria_chegada": categoria, "arquivo": arquivo,
                        "num_pedidos_novos": len(df), "peso_novo_kg": df["peso_kg"].sum(),
-                       "capacidade_frota_kg": capacidade})
+                       "capacidade_frota_kg": capacidade, **info})
     df_resumo = pd.DataFrame(resumo)
     df_resumo.to_csv(INSTANCIAS / "resumo_instancias.csv", index=False)
     return df_resumo
