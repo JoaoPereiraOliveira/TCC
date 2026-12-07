@@ -1,0 +1,16 @@
+dia,rotas,atendidos,nao_atendidos,atendimento_unico,capacidade,duracao_servico_retorno,custo_rotas,atualizacao_idade,recomposicao_escore,escore_recomposto,escore_solucionador
+1,8,22,0,True,True,True,True,True,True,645.0,645.0
+2,6,19,0,True,True,True,True,True,True,515.0,514.999999
+3,2,8,0,True,True,True,True,True,True,228.0,228.0
+4,14,21,3,True,True,True,True,True,True,31194.0,31194.0
+5,13,19,7,True,True,True,True,True,True,71142.0,71142.0
+6,10,14,1,True,True,True,True,True,True,18984.0,18984.0
+7,3,7,0,True,True,True,True,True,True,328.0,328.0
+8,3,9,0,True,True,True,True,True,True,265.0,265.0
+9,14,23,5,True,True,True,True,True,True,50976.0,50976.0
+10,14,23,8,True,True,True,True,True,True,81205.0,81205.0
+11,14,21,11,True,True,True,True,True,True,151088.0,151088.0
+12,14,21,3,True,True,True,True,True,True,55247.0,55247.0
+13,5,9,0,True,True,True,True,True,True,470.0,470.0
+14,4,14,0,True,True,True,True,True,True,436.0,435.999998
+15,2,8,0,True,True,True,True,True,True,179.0,179.0
